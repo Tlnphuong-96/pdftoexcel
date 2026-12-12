@@ -13,7 +13,7 @@
 <style>
 :root{
   --bg:#000;--s1:#0d0d0d;--s2:#151515;--s3:#1d1d1d;--line:#262626;--line2:#333;
-  --tx:#ededed;--tx2:#a3a3a3;--tx3:#6b6b6b;--ac:#3b9eff;--ac2:#1e3a8a;--warn:#f5b041;--err:#ff6b6b;
+  --tx:#ededed;--tx2:#a3a3a3;--tx3:#6b6b6b;--ac:#f2f2f2;--ac2:#555;--warn:#f5b041;--err:#ff6b6b;
   --mono:'JetBrains Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box}
@@ -24,7 +24,7 @@ h1{font-size:22px;font-weight:700;margin:0;letter-spacing:-.01em}
 h1 span{color:var(--ac)}
 header p{margin:0;color:var(--tx3);font-size:13px}
 .drop{display:block;border:1.5px dashed var(--line2);border-radius:14px;background:var(--s1);padding:42px 20px;text-align:center;cursor:pointer;transition:.15s}
-.drop:hover,.drop.over{border-color:var(--ac);background:#060d1f}
+.drop:hover,.drop.over{border-color:var(--ac);background:#111}
 .drop b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
 .drop small{color:var(--tx3)}
 .drop input{display:none}
@@ -41,12 +41,12 @@ input[type=range]{accent-color:var(--ac);width:130px}
 .sp{flex:1}
 .btn{border:1px solid var(--line2);background:var(--s2);color:var(--tx);padding:9px 15px;border-radius:9px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.12s;white-space:nowrap}
 .btn:hover{border-color:var(--tx3)}
-.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
-.btn.pri:hover{filter:brightness(1.1)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#000}
+.btn.pri:hover{background:#fff}
 .btn:disabled{opacity:.4;cursor:default}
 .info{margin-top:14px;font-size:13px;color:var(--tx2);min-height:20px}
 .info .file{color:var(--tx);font-weight:600}
-.info .w{color:var(--warn)} .info .e{color:var(--err)} .info .ok{color:var(--ac)}
+.info .w{color:var(--warn)} .info .e{color:var(--err)} .info .ok{color:#fff}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
 .tab{display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:8px;background:var(--s1);border:1px solid var(--line);font-size:12.5px;color:var(--tx2);cursor:pointer;user-select:none}
 .tab.on{background:var(--s3);border-color:var(--ac2);color:var(--tx)}
@@ -58,12 +58,12 @@ th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);pad
 thead th{position:sticky;top:0;background:var(--s3);color:var(--tx3);font-family:var(--mono);font-size:11px;font-weight:500;z-index:2}
 tbody th{position:sticky;left:0;background:var(--s2);color:var(--tx3);font-family:var(--mono);font-size:11px;font-weight:400;text-align:right;z-index:1}
 td{color:var(--tx);outline:none;min-width:40px}
-td:focus{background:#0b1a3a;box-shadow:inset 0 0 0 1px var(--ac)}
-td.num{text-align:right;font-family:var(--mono);color:#e8eef8}
+td:focus{background:#1f1f1f;box-shadow:inset 0 0 0 1px var(--ac)}
+td.num{text-align:right;font-family:var(--mono);color:#ffffff}
 td.neg{color:#ff9a9a}
-td.dt{font-family:var(--mono);color:#ffe2a8}
+td.dt{font-family:var(--mono);color:#b5b5b5}
 tr:hover td{background:#111}
-tr.bold td{font-weight:700;background:#0b1a3a}
+tr.bold td{font-weight:700;background:#1a1a1a}
 .hint{margin-top:10px;font-size:12px;color:var(--tx3)}
 .hint kbd{font-family:var(--mono);background:var(--s2);border:1px solid var(--line2);border-radius:4px;padding:0 5px;font-size:11px}
 .legend{display:flex;gap:14px;margin-left:auto;font-size:11.5px;color:var(--tx3)}
@@ -140,7 +140,7 @@ tr.bold td{font-weight:700;background:#0b1a3a}
   <div class="grid" id="grid" style="display:none"></div>
   <div class="hint" id="hint" style="display:none">
     Bấm vào ô để sửa trực tiếp trước khi xuất. Kéo thanh <b>Tách cột</b> sang phải nếu cột bị dính vào nhau, sang trái nếu một cột bị tách đôi (chỉnh lại sẽ mất phần đã sửa tay).
-    <span class="legend" style="display:inline-flex;margin-left:12px"><span><i style="background:#e8eef8"></i>Số</span><span><i style="background:#ffe2a8"></i>Ngày dd/mm/yyyy</span><span><i style="background:#ededed"></i>Chữ</span></span>
+    <span class="legend" style="display:inline-flex;margin-left:12px"><span><i style="background:#ffffff"></i>Số</span><span><i style="background:#b5b5b5"></i>Ngày dd/mm/yyyy</span><span><i style="background:#ededed"></i>Chữ</span></span>
   </div>
 </div>
 <div class="toast" id="toast"></div>
